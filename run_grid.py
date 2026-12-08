@@ -25,7 +25,7 @@ import time
 from copy import deepcopy
 from pathlib import Path
 
-LEWM = Path(os.environ.get("LEWM_DIR", "/Users/thomasblanc/Documents/PRO/world-models-demos/le-wm"))
+LEWM = Path(os.environ.get("LEWM_DIR", Path(__file__).resolve().parent.parent / "le-wm")).expanduser()
 os.environ.setdefault("STABLEWM_HOME", str(LEWM.parent / "stable-wm"))
 os.environ.setdefault("MUJOCO_GL", "glfw" if sys.platform == "darwin" else "egl")
 os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
